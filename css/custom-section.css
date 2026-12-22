@@ -1,0 +1,509 @@
+/* CUSTOM SECTION: written without Foundation.
+   Each service is a 3D house on an evening street, built only from CSS
+   transforms. The houses turn toward the mouse. Hover over one or tap
+   it to turn on the lights. Click a door to go through it into a room.
+   All selectors start with #custom-section so nothing leaks out. */
+
+#custom-section {
+  --cs-night: #051956;    /* sky */
+  --cs-navy: #072684;     /* buttons and doors */
+  --cs-pale: #d1eff9;     /* small text on the sky */
+  --cs-light: #ffe08a;    /* moon and lit windows */
+
+  /* Starting colors for a house. Each house can change them further down */
+  --wall: #fff;
+  --text: var(--cs-night);
+  --roof: var(--cs-navy);
+  --window: #aecfca;
+  --lit: var(--cs-light);
+  --door: var(--cs-navy);
+  --side: #b2cfe2;
+  --slope: #051b5c;
+  --side-window: var(--window);
+
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem 2.25rem 3rem;
+  background-color: var(--cs-night);
+  /* Stars: small dots repeated on tiles of different sizes */
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1.6px),
+    radial-gradient(circle, #8ea2d0 1px, transparent 1.6px);
+  background-size: 190px 170px, 130px 210px;
+  background-position: 20px 30px, 80px 90px;
+}
+
+/* The ground the houses stand on */
+#custom-section::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5rem;
+  background: #031038;
+}
+
+#custom-section .cs-street { position: relative; z-index: 1; }
+
+/* Crescent moon: a circle with only its inner shadow showing */
+#custom-section .cs-moon {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  box-shadow: inset -0.75rem -0.35rem 0 0 var(--cs-light);
+}
+
+#custom-section h2 {
+  position: relative;
+  max-width: 13ch;
+  margin: 0 0 0.75rem;
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fff;
+  background: var(--cs-night);   /* keeps stars from showing between letters */
+}
+
+#custom-section .cs-hint {
+  position: relative;
+  max-width: 73rem;
+  margin: 0 0 2.5rem;
+  font-size: 1.125rem;
+  color: var(--cs-pale);
+}
+
+/* ---------- Street ---------- */
+
+#custom-section .cs-street {
+  display: grid;
+  gap: 4rem;
+  max-width: 73rem;
+  margin: 0 auto;
+}
+
+/* COLORS OF EACH HOUSE
+   Every house uses the same rules below; only these values differ.
+   wall/side = front and side walls, roof/slope = front and sides of the roof,
+   window = light off, lit = light on */
+#custom-section .cs-house-white {
+  --text: #051c63;
+  --roof: #5d9f96;
+  --slope: #467770;
+}
+
+#custom-section .cs-house-teal {
+  --wall: #5d9f96;
+  --side: #4a7f78;
+  --text: #041549;
+  --roof: #fff;
+  --slope: #cfd9ee;
+  --window: #497c75;
+  --side-window: #385f5a;
+  --lit: #fff6c9;
+  --door: #041549;
+}
+
+#custom-section .cs-house-orange {
+  --wall: #fa7305;
+  --side: #c85c04;
+  --text: #041549;
+  --roof: #fff;
+  --slope: #d1eff9;
+  --window: #c35a04;
+  --side-window: #964503;
+  --lit: #fff6c9;
+  --door: var(--cs-night);
+}
+
+/* ---------- 3D house ----------
+   .cs-house  gives the perspective (how strong the 3D looks)
+   .cs-model  is the solid that turns
+   The front wall stays at depth 0; the other faces fold back from its edges. */
+
+#custom-section .cs-house {
+  --turn: 10deg;
+  --depth: 7rem;
+  --roof-height: 5rem;
+  container-type: inline-size;      /* makes 50cqw = half the house width */
+  perspective: 70rem;
+  perspective-origin: 50% 30%;
+  cursor: pointer;
+}
+
+#custom-section .cs-house-teal { --turn: -8deg; }
+#custom-section .cs-house-orange { --turn: -11deg; }
+
+#custom-section .cs-model {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50% calc(var(--depth) / -2);
+  transform: rotateY(var(--turn));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Side walls hinge on the front corners and swing back 90 degrees */
+#custom-section .cs-side {
+  position: absolute;
+  top: var(--roof-height);
+  bottom: 0;
+  width: var(--depth);
+  background:
+    linear-gradient(var(--side-window), var(--side-window)) 22% 2rem / 1.75rem 2.5rem no-repeat,
+    linear-gradient(var(--side-window), var(--side-window)) 78% 2rem / 1.75rem 2.5rem no-repeat,
+    var(--side);
+}
+
+#custom-section .cs-side-left { left: 0; transform-origin: left; transform: rotateY(90deg); }
+#custom-section .cs-side-right { right: 0; transform-origin: right; transform: rotateY(-90deg); }
+
+/* Roof slopes: lay a panel flat (rotateX), then tip it up to the ridge (rotateZ).
+   hypot() gives the slope's length and atan2() its angle. */
+#custom-section .cs-slope {
+  --angle: atan2(var(--roof-height), 50cqw);
+  position: absolute;
+  top: calc(var(--roof-height) - var(--depth));
+  width: hypot(50cqw, var(--roof-height));
+  height: var(--depth);
+  background: var(--slope);
+}
+
+#custom-section .cs-slope-left {
+  left: 0;
+  transform-origin: 0 100%;
+  transform: rotateZ(calc(var(--angle) * -1)) rotateX(90deg);
+}
+
+#custom-section .cs-slope-right {
+  right: 0;
+  transform-origin: 100% 100%;
+  transform: rotateZ(var(--angle)) rotateX(90deg);
+}
+
+#custom-section .cs-roof {
+  height: var(--roof-height);
+  background: var(--roof);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+#custom-section .cs-wall {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem 0;
+  background: var(--wall);
+  transform-style: preserve-3d;
+  color: var(--text);
+}
+
+#custom-section .cs-windows {
+  display: grid;
+  grid-template-columns: repeat(4, 2.25rem);
+  justify-content: space-between;
+  gap: 1rem 0;
+  margin-bottom: 1.75rem;
+}
+
+#custom-section .cs-windows span {
+  height: 2.75rem;
+  background: var(--window);
+  transition: background-color 0.25s;
+}
+
+/* Windows come on one after another */
+#custom-section .cs-windows span:nth-child(4n + 2) { transition-delay: 0.16s; }
+#custom-section .cs-windows span:nth-child(4n + 3) { transition-delay: 0.06s; }
+#custom-section .cs-windows span:nth-child(4n) { transition-delay: 0.24s; }
+
+#custom-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+#custom-section p {
+  margin: 0 0 1.75rem;
+  line-height: 1.55;
+}
+
+/* The doorway is the light inside; the door swings open in front of it */
+#custom-section .cs-doorway {
+  width: 3.75rem;
+  height: 5.5rem;
+  margin: auto auto 0;
+  background: var(--lit);
+  transform-style: preserve-3d;
+  transform: translateZ(2px);      /* just in front of the wall, so clicks land on it */
+  cursor: pointer;
+}
+
+#custom-section .cs-door {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: var(--door);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+/* Show keyboard focus on the door frame, which stays put when the door swings */
+#custom-section .cs-door:focus-visible { outline: none; }
+#custom-section .cs-doorway:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 4px; }
+
+/* ---------- Lights on ----------
+   Hover shows it, a click or tap keeps it on (js/custom-section.js adds .is-open) */
+
+#custom-section .cs-house.is-open { --side-window: var(--lit); }
+#custom-section .cs-house.is-open .cs-windows span { background: var(--lit); }
+#custom-section .cs-house.is-open .cs-door { transform: rotateY(-75deg); }
+
+@media (hover: hover) {
+  #custom-section .cs-house:hover { --side-window: var(--lit); }
+  #custom-section .cs-house:hover .cs-windows span { background: var(--lit); }
+  #custom-section .cs-house:hover .cs-door { transform: rotateY(-75deg); }
+}
+
+/* ---------- Going inside ----------
+   js/custom-section.js adds .is-entering to the house, then zooms the street
+   while the room (a <dialog>) grows out of the doorway. */
+
+#custom-section .cs-door { position: relative; }
+
+#custom-section .cs-door::after {      /* door knob */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--wall);
+}
+
+#custom-section .cs-house.is-entering .cs-door { transform: rotateY(-108deg); }
+
+/* While zooming, the street may cover the rest of the page */
+#custom-section.cs-zooming { z-index: 10; overflow: visible; }
+#custom-section.cs-zooming .cs-street { will-change: transform; }
+
+#custom-section .cs-room {
+  --room-depth: 44rem;
+  --room-wall: #cfe6de;
+  --room-side: #a7cfc3;
+  --room-ceiling: #f2faf7;
+  --room-floor: #c98f56;
+  --room-board: #bb8049;
+
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--room-side);
+  color: var(--cs-night);
+  perspective: 60rem;
+}
+
+#custom-section .cs-room::backdrop { background: none; }
+
+#custom-section .cs-room-retire {
+  --room-wall: #d3f0f9;
+  --room-side: #abe2f4;
+  --room-ceiling: #ffffff;
+  --room-floor: #b98556;
+  --room-board: #a97548;
+}
+
+#custom-section .cs-room-invest {
+  --room-wall: #2146ae;
+  --room-side: #143590;
+  --room-ceiling: #3f63c4;
+  --room-floor: #a8744a;
+  --room-board: #98663e;
+}
+
+/* The room is a box seen from inside. JS sets --look-x and --look-y from the mouse */
+#custom-section .cs-space {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--look-y, 0deg)) rotateY(var(--look-x, 0deg));
+  transition: transform 0.3s ease-out;
+}
+
+#custom-section .cs-face { position: absolute; }
+
+/* Side faces are a little oversized so no gaps show when the room turns */
+#custom-section .cs-back {
+  inset: 0;
+  background: linear-gradient(transparent calc(100% - 1.5rem), #fff 0) var(--room-wall);
+  transform: translateZ(calc(var(--room-depth) * -1));
+}
+#custom-section .cs-floor,
+#custom-section .cs-ceiling { left: 0; width: 100%; height: calc(var(--room-depth) + 20rem); }
+#custom-section .cs-floor {
+  bottom: 0;
+  transform-origin: bottom;
+  transform: translateZ(20rem) rotateX(90deg);
+  background: repeating-linear-gradient(90deg, var(--room-floor) 0 5.8rem, var(--room-board) 5.8rem 6rem);
+}
+#custom-section .cs-ceiling {
+  top: 0;
+  transform-origin: top;
+  transform: translateZ(20rem) rotateX(-90deg);
+  background: var(--room-ceiling);
+}
+#custom-section .cs-left,
+#custom-section .cs-right { top: 0; width: calc(var(--room-depth) + 20rem); height: 100%; background: var(--room-side); }
+#custom-section .cs-left { left: 0; transform-origin: left; transform: translateZ(20rem) rotateY(90deg); }
+#custom-section .cs-right { right: 0; transform-origin: right; transform: translateZ(20rem) rotateY(-90deg); }
+
+#custom-section .cs-back img {
+  position: absolute;
+  top: 8%;
+  left: 3%;
+  width: 66%;
+  max-height: 58%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* Furniture: flat pictures standing on the floor at different depths */
+#custom-section .cs-item { position: absolute; bottom: 0; max-width: none; }
+#custom-section .cs-item-back { left: 0; width: 58%; transform: translateZ(calc(var(--room-depth) * -0.8)); }
+#custom-section .cs-item-front { left: 4%; width: 21%; transform: translateZ(calc(var(--room-depth) * -0.3)); }
+
+/* Light in the doorway, fades as you step in */
+#custom-section .cs-glow {
+  position: absolute;
+  inset: 0;
+  background: #ffe2a0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Pop-up ---------- */
+
+#custom-section .cs-popup {
+  position: absolute;
+  top: 50%;
+  right: 7vw;
+  width: min(27rem, 40vw);
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 2.25rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgb(20 33 61 / 0.35);
+  transform: translateY(-50%);
+}
+
+#custom-section .cs-popup h3 { font-size: 2rem; }
+#custom-section .cs-popup p { margin-bottom: 1rem; }
+#custom-section .cs-popup ul { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+#custom-section .cs-popup li { padding: 0.6rem 0; border-top: 1px solid #c9d1e0; line-height: 1.4; font-weight: 600; }
+#custom-section .cs-popup .cs-note { font-size: 0.875rem; }
+
+#custom-section .cs-leave {
+  padding: 0.85rem 1.5rem;
+  background: var(--cs-navy);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+#custom-section .cs-leave:hover { background: var(--cs-night); }
+#custom-section .cs-leave:focus-visible { outline: 3px solid var(--cs-night); outline-offset: 3px; }
+
+/* Phones and upright tablets: pop-up along the bottom, room above it */
+@media (max-width: 47.99em), (orientation: portrait) {
+  #custom-section .cs-popup {
+    top: auto;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    transform: none;
+  }
+  #custom-section .cs-popup h3 { font-size: 1.625rem; }
+  /* The room only fills the part above the pop-up */
+  #custom-section .cs-space { bottom: 42%; }
+  #custom-section .cs-room { --room-depth: 26rem; background: var(--room-floor); perspective-origin: 50% 28%; }
+  #custom-section .cs-back img { left: 8%; width: 84%; }
+  #custom-section .cs-item-back { left: 6%; width: 88%; }
+  #custom-section .cs-item-front { left: 2%; width: 30%; }
+}
+
+/* Phones: a tighter pop-up leaves more of the room in view */
+@media (max-width: 39.99em) {
+  #custom-section .cs-space { bottom: 57%; }
+  #custom-section .cs-popup { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; padding: 1.125rem 1.25rem; }
+  #custom-section .cs-popup h3 { font-size: 1.375rem; }
+  #custom-section .cs-popup p { margin-bottom: 0.625rem; font-size: 0.9375rem; line-height: 1.4; }
+  #custom-section .cs-popup ul { margin-bottom: 0.75rem; }
+  #custom-section .cs-popup li { padding: 0.4rem 0; font-size: 0.9375rem; line-height: 1.3; }
+  #custom-section .cs-popup .cs-note { font-size: 0.8125rem; }
+}
+
+/* ---------- Tablet: three houses side by side ---------- */
+
+@media (min-width: 48em) {
+  #custom-section { padding-top: 4.5rem; }
+
+  #custom-section .cs-moon {
+    top: 2.5rem;
+    right: 6%;
+    width: 4.5rem;
+    height: 4.5rem;
+    box-shadow: inset -1.1rem -0.5rem 0 0 var(--cs-light);
+  }
+
+  #custom-section h2 { font-size: 2.75rem; }
+  #custom-section .cs-hint { margin-bottom: 1.5rem; }
+
+  #custom-section .cs-street {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;          /* stand every house on the ground */
+    gap: 2.25rem;
+  }
+
+  #custom-section .cs-wall { padding: 1.5rem 1.125rem 0; }
+  #custom-section .cs-windows { grid-template-columns: repeat(4, 1.75rem); }
+  #custom-section .cs-windows span { height: 2.25rem; }
+  #custom-section h3 { font-size: 1.375rem; }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 64em) {
+  #custom-section { padding-top: 6rem; }
+  #custom-section h2 { max-width: 73rem; margin: 0 auto 0.75rem; font-size: 3.5rem; }
+  #custom-section .cs-hint { margin: 0 auto 2rem; }
+  #custom-section .cs-street { gap: 4rem; }
+  #custom-section .cs-house { --roof-height: 7rem; --depth: 9rem; }
+  #custom-section .cs-wall { padding: 2rem 2rem 0; }
+  #custom-section .cs-windows { grid-template-columns: repeat(4, 2.75rem); }
+  #custom-section .cs-windows span { height: 3.25rem; }
+  #custom-section h3 { font-size: 1.75rem; }
+}
+
+/* For visitors who have asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  #custom-section .cs-model,
+  #custom-section .cs-door,
+  #custom-section .cs-space,
+  #custom-section .cs-windows span { transition: none; }
+}

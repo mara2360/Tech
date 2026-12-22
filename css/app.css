@@ -1,0 +1,432 @@
+/* MAIN STYLES
+   Foundation handles the grid and components; this file handles the look.
+
+   Written for phones first. The media queries further down add to that:
+     40em (640px)  = tablet and up, Foundation "medium"
+     64em (1024px) = desktop, Foundation "large"
+
+   In this file: colors, base, slider, 3D town, description, services,
+   video + accordion, footer, tablet, desktop, accordion height, buttons */
+
+/* The font file is in the fonts folder, so it works offline */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* COLORS: change one here and it changes everywhere it is used.
+   Check any new color for contrast: 4.5:1 for text, 3:1 for buttons and icons. */
+:root {
+  --ink: #051c63;         /* text, slider bar */
+  --navy: #072684;        /* buttons, open step, links */
+  --pale: #d1eff9;        /* hover background */
+  --highlight: #fa7305;   /* orange: current dot, night buttons */
+  --band: #e6f6fc;        /* background behind the video and park */
+  --line: #becfe0;        /* thin borders */
+}
+
+body,
+h1, h2, h3 {
+  font-family: "Schibsted Grotesk", Arial, sans-serif;
+  color: var(--ink);
+}
+
+p { line-height: 1.55; }
+
+/* The ring shown around whatever a keyboard user has reached */
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* A little more room at the screen edge on phones */
+@media (max-width: 39.99875em) {
+  .grid-container { padding-right: 1.25rem; padding-left: 1.25rem; }
+}
+
+/* ---------- Slider ----------
+   These colors and drawings show only if the 3D town cannot run. */
+
+.hero-slide { background: var(--navy); }
+.hero-slide-school { background: #a7cfc3; }
+.hero-slide-home { background: var(--pale); }
+
+.hero-slide.is-active { animation: hero-fade 0.35s ease-out; }
+@keyframes hero-fade { from { opacity: 0; } }
+
+.hero .hero-inner {
+  position: relative;
+  margin: 0 auto;
+  height: 25rem;
+  padding-top: 2rem;
+}
+
+/* Foundation puts captions on a dark strip; here the caption is the headline */
+.hero .hero-copy {
+  position: relative;
+  bottom: auto;
+  max-width: 30rem;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.hero-copy h2 {
+  margin-bottom: 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-copy p { margin: 0; max-width: 26rem; font-size: 1.0625rem; }
+
+.hero-slide-retire h2,
+.hero-slide-retire p { color: #fff; }
+
+/* The buildings stand on the bottom edge of the slider */
+.hero-art {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0;
+  left: 1.25rem;
+  width: calc(100% - 2.5rem);
+  height: 11.5rem;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Windows in the first slide. js/app.js adds and removes .is-lit at random */
+.home-window { fill: var(--pale); transition: fill 0.6s ease; }
+.home-window-orange { fill: #c35a04; }
+.home-window-teal { fill: #385f5a; }
+.home-window.is-lit { fill: #ffe08a; }
+.home-window-orange.is-lit { fill: #fff6dc; }
+
+.hero-controls { background: var(--ink); }
+
+.hero-controls-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Foundation floats these over the slide; here they sit in the bar below it */
+.hero .orbit-previous,
+.hero .orbit-next {
+  position: static;
+  transform: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.hero .orbit-previous:hover,
+.hero .orbit-next:hover { background: var(--navy); }
+.hero .orbit-previous { margin-left: -1rem; }
+
+.hero .orbit-bullets { display: flex; margin: 0; }
+
+/* Dots: the clear border makes a 2rem target to tap around a small dot */
+.hero .orbit-bullets button {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border: 0.65rem solid transparent;
+  border-radius: 50%;
+  background: #828eb1;
+  background-clip: padding-box;
+}
+
+.hero .orbit-bullets button:hover { background-color: #fff; }
+.hero .orbit-bullets button.is-active { background-color: var(--highlight); }
+/* The current dot is also bigger, so it does not rely on color alone */
+.hero .orbit-bullets button.is-active { border-width: 0.5rem; }
+
+.hero-controls :focus-visible { outline-color: var(--highlight); outline-offset: -3px; }
+
+/* margin-left: auto pushes the company name to the far right */
+.brand {
+  margin: 0 0 0 auto;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* ---------- 3D town ----------
+   js/town.js adds .hero-3d when the browser can draw it, data-scene for the
+   current slide (0, 1 or 2) and .is-night when the moon button is on. */
+
+#town,
+.town-tools { display: none; }
+
+/* The sky: one color per slide, and one for night */
+.hero-3d .orbit-wrapper { background: #d1eff9; transition: background-color 0.8s; }
+.hero-3d[data-scene="1"] .orbit-wrapper { background: #bddbd2; }
+.hero-3d[data-scene="2"] .orbit-wrapper { background: #abe2f4; }
+.hero-3d.is-night .orbit-wrapper { background: #051956; }
+
+/* The town replaces the flat slide pictures */
+.hero-3d .hero-slide { background: none; animation: none; }
+.hero-3d .hero-art { display: none; }
+
+.hero-3d #town {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 3rem;
+  display: block;
+  width: 100%;
+  height: calc(100% - 3rem);
+  touch-action: pan-y;         /* sideways drags turn the town, up and down still scrolls */
+}
+
+/* Captions sit in front of the town but let drags pass through */
+.hero-3d .hero-copy { z-index: 2; pointer-events: none; }
+.hero-3d .hero-copy h2,
+.hero-3d .hero-copy p { color: var(--ink); transition: color 0.8s; }
+.hero-3d.is-night .hero-copy h2,
+.hero-3d.is-night .hero-copy p { color: #fff; }
+
+.hero-3d .is-active .hero-copy { animation: caption-in 0.6s ease-out; }
+@keyframes caption-in { from { opacity: 0; transform: perspective(40rem) translateX(-2rem) rotateY(35deg); } }
+
+/* pointer-events: none lets drags through the empty part; the buttons turn it back on */
+.hero-3d .town-tools {
+  position: absolute;
+  z-index: 3;
+  right: 0.75rem;
+  bottom: 3.75rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.town-tools p { margin: 0 auto 0 0; font-size: 0.875rem; line-height: 1.3; }
+.is-night .town-tools p { color: #fff; }
+
+.town-tools button {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.town-tools button:hover { background: var(--navy); }
+.is-night .town-tools button { background: var(--highlight); color: var(--ink); }
+.is-night .town-tools button:hover { background: #fff; }
+
+/* A dark focus ring would vanish against the night sky */
+.is-night .town-tools :focus-visible { outline-color: #fff; }
+
+/* ---------- Description (added by jQuery in app.js) ---------- */
+
+.intro { padding-top: 2.75rem; }
+
+.intro p {
+  max-width: 46rem;
+  margin: 0 auto;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---------- Services ---------- */
+
+.services { padding: 2.75rem 0; }
+
+.service { text-align: center; }
+/* "+" means: a service that follows another one */
+.service + .service { margin-top: 2.25rem; }
+
+.service-icon {
+  width: 3.5rem;
+  font-size: 2.75rem;
+  text-align: center;
+  color: #000;          /* icon color */
+}
+
+.service h2 {
+  margin: 0.5rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.service p { max-width: 34rem; margin: 0.5rem auto 0; }
+
+/* ---------- Video + accordion ---------- */
+
+.media-band { padding: 2rem 0; background: var(--band); }
+
+.video {
+  margin-bottom: 1.5rem;
+  background: var(--ink);
+}
+
+.video iframe { border: 0; }
+
+.accordion { margin: 0; border: 1px solid var(--line); }
+
+/* The long selectors are needed to beat Foundation's own rules */
+.accordion-title,
+.accordion-item:first-child > .accordion-title,
+.accordion-item:last-child:not(.is-active) > .accordion-title {
+  border: 0;
+  border-radius: 0;
+  padding: 1.1rem 3rem 1.1rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.accordion-item + .accordion-item { border-top: 1px solid var(--line); }
+
+/* The + and - signs */
+.accordion-title::before { right: 1.25rem; font-size: 1.25rem; }
+
+.accordion-title:hover,
+.accordion-title:focus { background: var(--pale); color: var(--ink); }
+
+.accordion-item.is-active > .accordion-title { background: var(--navy); color: #fff; }
+
+.accordion-title:focus-visible { outline-offset: -3px; }
+.is-active > .accordion-title:focus-visible { outline-color: var(--highlight); }
+
+.accordion-content,
+.accordion-item:last-child > .accordion-content:last-child {
+  border: 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  color: var(--ink);
+}
+
+.accordion-content p { margin: 0; }
+
+/* ---------- Footer + disclaimer ---------- */
+
+.footer { padding: 1.5rem 0; text-align: center; }
+
+.disclaimer-link {
+  display: inline-block;
+  padding: 0.5rem;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.disclaimer-link:hover { color: var(--ink); }
+
+.reveal { padding: 2rem; border: 0; }
+.disclaimer-continue { margin: 0.5rem 0 0; background: var(--navy); font-weight: 700; }
+.disclaimer-continue:hover,
+.disclaimer-continue:focus { background: var(--ink); }
+.reveal h2 { padding-right: 2rem; font-size: 1.75rem; font-weight: 800; }
+
+/* Phones need room for the words above the town */
+@media (max-width: 39.99875em) {
+  .hero.hero-3d .hero-inner { height: 34rem; }
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 40em) {
+  .hero-3d .town-tools { left: 0.9375rem; }
+  .hero .hero-inner { display: flex; align-items: center; height: 24rem; padding-top: 0; }
+  .hero .hero-copy { width: 38%; }     /* keeps the words clear of the town */
+  .hero-copy h2 { font-size: 2.5rem; }
+  .hero-art { right: 0.9375rem; left: auto; width: 50%; height: 90%; object-position: right bottom; }
+
+  .intro { padding-top: 4rem; }
+  .intro p { font-size: 1.5rem; }
+  .services { padding: 4rem 0; }
+  .service:nth-child(2) { margin-top: 0; }
+  .service + .service-wide { margin-top: 3rem; }
+  .media-band { padding: 3.5rem 0; }
+  .video { margin-bottom: 0; }
+}
+
+/* Tablet only: services 3 and 4 put the icon on the left */
+@media (min-width: 40em) and (max-width: 63.99875em) {
+  .service-wide {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 0 1.5rem;
+    text-align: left;
+  }
+  .service-wide .service-icon { flex: none; }
+  .service-wide h2 { margin-top: 0; }
+  .service-wide p { margin-left: 0; }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 64em) {
+  .hero .hero-inner { height: 30rem; }
+  .hero-3d .hero-inner { height: 36rem; }
+  .hero-3d .town-tools { right: 1.5rem; left: max(0.9375rem, calc(50% - 36.5625rem)); }
+  .hero .hero-copy { width: 44%; max-width: 33rem; }
+  .hero-copy h2 { font-size: 3.5rem; }
+  .hero-copy p { font-size: 1.25rem; }
+  .hero-art { width: 54%; height: 92%; }
+
+  .intro { padding-top: 5rem; }
+  .services { padding: 4rem 0 5rem; }
+  .service + .service,
+  .service + .service-wide { margin-top: 0; }
+  .service p { max-width: 16rem; }
+  .media-band { padding: 5rem 0; }
+}
+
+/* For visitors who have asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active,
+  .hero-3d .is-active .hero-copy { animation: none; }
+}
+
+/* ---------- Open accordion lines up with the bottom of the video ---------- */
+
+@media (min-width: 40em) {
+  .media-band .cell:last-child { display: flex; }
+
+  .media-band .accordion {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;            /* natural height when everything is closed */
+    width: 100%;
+  }
+
+  /* Something is open: stretch the list to the height of the video */
+  .media-band .accordion:has(.is-active) { align-self: stretch; }
+
+  /* The open step takes up whatever space is left */
+  .media-band .accordion-item.is-active { flex: 1 0 auto; background: #fff; }
+}
+
+/* ---------- Buttons inside the accordion ---------- */
+
+.accordion-content .button {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 1.25rem;
+  background: var(--navy);
+  font-weight: 700;
+}
+
+.accordion-content .button:hover,
+.accordion-content .button:focus { background: var(--ink); }

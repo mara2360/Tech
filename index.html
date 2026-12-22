@@ -1,0 +1,370 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<!--
+  LARKFIELD FINANCIAL: page map
+  1. Slider ............ Foundation Orbit + a 3D town       js/town.js
+  2. Description ....... added with jQuery                  js/app.js
+  3. Services .......... Foundation grid + Font Awesome
+  4. Video and steps ... Foundation Responsive Embed + Accordion
+  5. Park .............. added with jQuery                  js/park.js, css/park.css
+  6. Custom section .... no framework                       js/custom-section.js, css/custom-section.css
+  7. Footer ............ link that opens a Foundation Reveal pop-up
+
+  Colors and fonts for the whole page are at the top of css/app.css.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larkfield Financial | Planning for individuals and families</title>
+  <meta name="description" content="Financial, retirement and investment planning for individuals and families.">
+
+  <!-- Order matters: later files win, so our own styles come after Foundation -->
+  <link rel="stylesheet" href="css/foundation.css">
+  <!-- Font Awesome: the icon names, then the "solid" icon font -->
+  <link rel="stylesheet" href="css/fontawesome.min.css">
+  <link rel="stylesheet" href="css/solid.min.css">
+  <!-- Our styles: whole page, park, custom section -->
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/park.css">
+  <link rel="stylesheet" href="css/custom-section.css">
+</head>
+<body>
+
+  <main>
+    <!-- 1. SLIDER (Foundation Orbit)
+         data-orbit turns this section into a slider.
+         data-auto-play="false": slides only change when someone asks.
+         data-swipe="false": dragging turns the 3D town instead (js/town.js). -->
+    <section class="orbit hero" aria-label="Featured" data-orbit data-auto-play="false" data-use-m-u-i="false" data-swipe="false">
+      <div class="orbit-wrapper">
+        <!-- 3D town, drawn by js/town.js. Without WebGL the slide images below are shown instead -->
+        <canvas id="town" role="img" aria-label="A small 3D town with homes, a school and a beach around a blue office"></canvas>
+        <!-- Hint, night button and pause button. Hidden if the 3D town cannot run -->
+        <div class="town-tools">
+          <p>Drag to turn the town. Click a building for its lights.</p>
+          <button id="town-night" type="button" aria-label="Night" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+          <button id="town-pause" type="button" aria-label="Pause the town"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+        </div>
+        <!-- The three slides. Each one is a picture with a caption -->
+        <ul class="orbit-container">
+          <!-- Slide 1: home -->
+          <li class="is-active orbit-slide hero-slide hero-slide-home">
+            <figure class="orbit-figure grid-container hero-inner">
+              <!-- Written here instead of in an img file so jQuery can light the windows (js/app.js) -->
+              <svg class="orbit-image hero-art" viewBox="0 0 900 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A row of four colorful family homes">
+                <path d="M50 300L155.0 210L260 300z" fill="#1a1a1a"/>
+                <rect x="50" y="300" width="210" height="220" fill="#ffffff"/>
+                <rect class="home-window home-window-white" x="93.0" y="330" width="46" height="46"/>
+                <rect class="home-window home-window-white is-lit" x="171.0" y="330" width="46" height="46"/>
+                <rect x="133.0" y="440" width="44" height="80" fill="#072684"/>
+                <path d="M260 230L355.0 140L450 230z" fill="#1a1a1a"/>
+                <rect x="260" y="230" width="190" height="290" fill="#072684"/>
+                <rect class="home-window home-window-navy is-lit" x="293.0" y="260" width="46" height="46"/>
+                <rect class="home-window home-window-navy" x="293.0" y="330" width="46" height="46"/>
+                <rect class="home-window home-window-navy" x="371.0" y="260" width="46" height="46"/>
+                <rect class="home-window home-window-navy" x="371.0" y="330" width="46" height="46"/>
+                <rect x="333.0" y="440" width="44" height="80" fill="#fa7305"/>
+                <path d="M450 320L565.0 230L680 320z" fill="#1a1a1a"/>
+                <rect x="450" y="320" width="230" height="200" fill="#fa7305"/>
+                <rect class="home-window home-window-orange is-lit" x="503.0" y="350" width="46" height="46"/>
+                <rect class="home-window home-window-orange" x="581.0" y="350" width="46" height="46"/>
+                <rect x="543.0" y="440" width="44" height="80" fill="#072684"/>
+                <path d="M680 260L770.0 170L860 260z" fill="#1a1a1a"/>
+                <rect x="680" y="260" width="180" height="260" fill="#5d9f96"/>
+                <rect class="home-window home-window-teal" x="708.0" y="290" width="46" height="46"/>
+                <rect class="home-window home-window-teal" x="708.0" y="360" width="46" height="46"/>
+                <rect class="home-window home-window-teal is-lit" x="786.0" y="290" width="46" height="46"/>
+                <rect class="home-window home-window-teal" x="786.0" y="360" width="46" height="46"/>
+                <rect x="748.0" y="440" width="44" height="80" fill="#fa7305"/>
+              </svg>
+              <figcaption class="orbit-caption hero-copy">
+                <h2>A plan for the life you’re building</h2>
+                <p>Start with the home, the family and the goals you already have.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- Slide 2: school -->
+          <li class="orbit-slide hero-slide hero-slide-school">
+            <figure class="orbit-figure grid-container hero-inner">
+              <img class="orbit-image hero-art" src="img/slide-school.svg" alt="A school with a bus parked outside">
+              <figcaption class="orbit-caption hero-copy">
+                <h2>Be ready for every first day of school</h2>
+                <p>Set money aside for education without losing sight of everything else.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <!-- Slide 3: retirement -->
+          <li class="orbit-slide hero-slide hero-slide-retire">
+            <figure class="orbit-figure grid-container hero-inner">
+              <img class="orbit-image hero-art" src="img/slide-retire.svg" alt="Two beach chairs facing a sailboat at sunset">
+              <figcaption class="orbit-caption hero-copy">
+                <h2>Picture life after work</h2>
+                <p>Decide what you want those years to look like, then plan toward them.</p>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+        <!-- Arrows, dots and company name. "show-for-sr" text is only for screen readers -->
+        <div class="hero-controls">
+          <div class="grid-container hero-controls-inner">
+            <button class="orbit-previous" type="button"><span class="show-for-sr">Previous slide</span><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <nav class="orbit-bullets" aria-label="Choose a slide">
+              <button class="is-active" type="button" data-slide="0"><span class="show-for-sr">Slide 1</span></button>
+              <button type="button" data-slide="1"><span class="show-for-sr">Slide 2</span></button>
+              <button type="button" data-slide="2"><span class="show-for-sr">Slide 3</span></button>
+            </nav>
+            <button class="orbit-next" type="button"><span class="show-for-sr">Next slide</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <h1 class="brand">Larkfield Financial</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DESCRIPTION: js/app.js uses jQuery to insert this text here -->
+
+    <!-- 3. SERVICES (Foundation grid: every row is 12 columns wide)
+         phone:   stacked, icon + title only ("show-for-medium" hides the text)
+         tablet:  1 and 2 side by side (medium-6), 3 and 4 full width (medium-12) with the icon on the left
+         desktop: four across (large-3 = 3 of 12 columns) -->
+    <section class="services" id="services" aria-label="Services">
+      <div class="grid-container">
+        <div class="grid-x grid-margin-x">
+          <article class="cell medium-6 large-3 service">
+            <i class="fa-solid fa-shield-halved service-icon" aria-hidden="true"></i>
+            <div class="service-body">
+              <h2>Insurance</h2>
+              <p class="show-for-medium">Check that the people who depend on you would be looked after if your income stopped.</p>
+            </div>
+          </article>
+          <article class="cell medium-6 large-3 service">
+            <i class="fa-solid fa-building service-icon" aria-hidden="true"></i>
+            <div class="service-body">
+              <h2>Home buying</h2>
+              <p class="show-for-medium">Work out what you can comfortably spend before you start looking at listings.</p>
+            </div>
+          </article>
+          <article class="cell medium-12 large-3 service service-wide">
+            <i class="fa-solid fa-briefcase service-icon" aria-hidden="true"></i>
+            <div class="service-body">
+              <h2>Workplace benefits</h2>
+              <p class="show-for-medium">Make sense of your 401(k), health plan and stock options, and choose what suits your family.</p>
+            </div>
+          </article>
+          <article class="cell medium-12 large-3 service service-wide">
+            <i class="fa-solid fa-thumbs-up service-icon" aria-hidden="true"></i>
+            <div class="service-body">
+              <h2>Ongoing advice</h2>
+              <p class="show-for-medium">Meet with the same advisor each year, and call in between when something changes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VIDEO + STEPS
+         The video takes 7 of 12 columns and the steps take 5. On phones they stack.
+         js/park.js adds the park to the end of this section. -->
+    <section class="media-band" aria-label="Video and details">
+      <div class="grid-container">
+        <div class="grid-x grid-margin-x">
+          <div class="cell medium-7">
+            <!-- "responsive-embed widescreen" keeps the video 16:9 at any width.
+                 To change the video, replace the ID after /embed/ -->
+            <div class="responsive-embed widescreen video">
+              <iframe src="https://www.youtube-nocookie.com/embed/wYalJJayGWc" title="How does financial planning help people in their everyday lives? (Financial Planning Standards Board)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="cell medium-5">
+            <!-- Foundation Accordion. "is-active" marks the step that starts open.
+                 data-smooth-scroll makes a button glide to a section on this page -->
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+              <li class="accordion-item is-active" data-accordion-item>
+                <a href="#" class="accordion-title">STEP 1</a>
+                <div class="accordion-content" data-tab-content><p>Tell us where you are now and what you want next. A short call is enough to get started.</p>
+                  <a class="button" href="mailto:hello@example.com?subject=Book%20a%20call">Book a call</a></div>
+              </li>
+              <li class="accordion-item" data-accordion-item>
+                <a href="#" class="accordion-title">STEP 2</a>
+                <div class="accordion-content" data-tab-content><p>We go through your income, savings, debts and insurance together, and note what needs attention first.</p>
+                  <a class="button" href="#services" data-smooth-scroll>See our services</a></div>
+              </li>
+              <li class="accordion-item" data-accordion-item>
+                <a href="#" class="accordion-title">STEP 3</a>
+                <div class="accordion-content" data-tab-content><p>You get a written plan in plain English, and choose which parts to go ahead with.</p>
+                  <a class="button" href="#custom-section" data-smooth-scroll>Look inside a plan</a></div>
+              </li>
+              <li class="accordion-item" data-accordion-item>
+                <a href="#" class="accordion-title">STEP 4</a>
+                <div class="accordion-content" data-tab-content><p>We meet every year to review the plan, and sooner if you move, marry or change jobs.</p>
+                  <a class="button" href="mailto:hello@example.com?subject=Plan%20review">Ask for a review</a></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM SECTION START -->
+    <!-- 6. Hand-coded: no Foundation classes or components in here.
+         Three 3D houses made with CSS. Each door opens into a room. -->
+    <section id="custom-section" aria-labelledby="cs-title">
+      <div class="cs-moon" aria-hidden="true"></div>
+      <h2 id="cs-title">Good plans begin at home</h2>
+      <p class="cs-hint">Open a door to look inside.</p>
+      <div class="cs-street">
+
+        <!-- Every house has the same parts: two side walls, two roof slopes, the front
+             of the roof, then the front wall with its windows, words and door.
+             The door's data-room is the id of the room it opens -->
+        <article class="cs-house cs-house-white">
+          <div class="cs-model">
+            <div class="cs-side cs-side-left" aria-hidden="true"></div>
+            <div class="cs-side cs-side-right" aria-hidden="true"></div>
+            <div class="cs-slope cs-slope-left" aria-hidden="true"></div>
+            <div class="cs-slope cs-slope-right" aria-hidden="true"></div>
+            <div class="cs-roof" aria-hidden="true"></div>
+            <div class="cs-wall">
+              <div class="cs-windows" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <h3>Financial Planning</h3>
+              <p>Whether it’s owning your own home, funding your children’s education, or creating a stress-free retirement, a financial plan is considered vital in working towards your goals. We use a consultative approach to create a financial plan that aims to meet your objectives.</p>
+              <div class="cs-doorway"><button class="cs-door" type="button" data-room="cs-room-home" aria-haspopup="dialog" aria-label="Financial Planning: open the door and step inside"></button></div>
+            </div>
+          </div>
+        </article>
+        <article class="cs-house cs-house-teal">
+          <div class="cs-model">
+            <div class="cs-side cs-side-left" aria-hidden="true"></div>
+            <div class="cs-side cs-side-right" aria-hidden="true"></div>
+            <div class="cs-slope cs-slope-left" aria-hidden="true"></div>
+            <div class="cs-slope cs-slope-right" aria-hidden="true"></div>
+            <div class="cs-roof" aria-hidden="true"></div>
+            <div class="cs-wall">
+              <div class="cs-windows" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <h3>Retirement Planning</h3>
+              <p>Retirement planning shouldn’t start at retirement; it should start well before. We take a long-term view of your financial wellbeing to help create a life after work that is as well-planned as your life while working.</p>
+              <div class="cs-doorway"><button class="cs-door" type="button" data-room="cs-room-retire" aria-haspopup="dialog" aria-label="Retirement Planning: open the door and step inside"></button></div>
+            </div>
+          </div>
+        </article>
+        <article class="cs-house cs-house-orange">
+          <div class="cs-model">
+            <div class="cs-side cs-side-left" aria-hidden="true"></div>
+            <div class="cs-side cs-side-right" aria-hidden="true"></div>
+            <div class="cs-slope cs-slope-left" aria-hidden="true"></div>
+            <div class="cs-slope cs-slope-right" aria-hidden="true"></div>
+            <div class="cs-roof" aria-hidden="true"></div>
+            <div class="cs-wall">
+              <div class="cs-windows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <h3>Investment Planning</h3>
+              <p>Through developing a personalized investment strategy, diversification, and avoiding short-term distractions, we aim to help create and preserve your wealth so you reach your financial goals.</p>
+              <div class="cs-doorway"><button class="cs-door" type="button" data-room="cs-room-invest" aria-haspopup="dialog" aria-label="Investment Planning: open the door and step inside"></button></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ROOMS: one behind each door, opened by js/custom-section.js.
+           <dialog> is the browser's own pop-up element. It keeps keyboard focus inside.
+           cs-space = the 3D room, cs-glow = light in the doorway, cs-popup = the text -->
+      <dialog class="cs-room cs-room-home" id="cs-room-home" aria-labelledby="cs-room-home-title">
+        <div class="cs-space" aria-hidden="true">
+          <div class="cs-face cs-back"><img src="img/room-home-wall.svg" alt=""></div>
+          <div class="cs-face cs-ceiling"></div>
+          <div class="cs-face cs-floor"></div>
+          <div class="cs-face cs-left"></div>
+          <div class="cs-face cs-right"></div>
+          <img class="cs-item cs-item-back" src="img/room-home-sofa.svg" alt="">
+          <img class="cs-item cs-item-front" src="img/room-home-front.svg" alt="">
+        </div>
+        <div class="cs-glow" aria-hidden="true"></div>
+        <div class="cs-popup">
+          <h3 id="cs-room-home-title">Inside a financial plan</h3>
+          <p>We start with what you want your money to do, then look at what you have to work with. Together we go through:</p>
+          <ul>
+            <li>What comes in and goes out each month?</li>
+            <li>The goals you want to reach, and by when?</li>
+            <li>Which step to take first?</li>
+          </ul>
+          <button class="cs-leave" type="button">Back outside</button>
+        </div>
+      </dialog>
+
+      <dialog class="cs-room cs-room-retire" id="cs-room-retire" aria-labelledby="cs-room-retire-title">
+        <div class="cs-space" aria-hidden="true">
+          <div class="cs-face cs-back"><img src="img/room-retire-wall.svg" alt=""></div>
+          <div class="cs-face cs-ceiling"></div>
+          <div class="cs-face cs-floor"></div>
+          <div class="cs-face cs-left"></div>
+          <div class="cs-face cs-right"></div>
+          <img class="cs-item cs-item-back" src="img/room-retire-chair.svg" alt="">
+          <img class="cs-item cs-item-front" src="img/room-retire-front.svg" alt="">
+        </div>
+        <div class="cs-glow" aria-hidden="true"></div>
+        <div class="cs-popup">
+          <h3 id="cs-room-retire-title">Inside a retirement plan</h3>
+          <p>We begin with the life you want after work, then plan backward to today. Together we go through:</p>
+          <ul>
+            <li>When you would like to stop working?</li>
+            <li>Where your income will come from?</li>
+            <li>How the plan changes as you get closer?</li>
+          </ul>
+          <button class="cs-leave" type="button">Back outside</button>
+        </div>
+      </dialog>
+
+      <dialog class="cs-room cs-room-invest" id="cs-room-invest" aria-labelledby="cs-room-invest-title">
+        <div class="cs-space" aria-hidden="true">
+          <div class="cs-face cs-back"><img src="img/room-invest-wall.svg" alt=""></div>
+          <div class="cs-face cs-ceiling"></div>
+          <div class="cs-face cs-floor"></div>
+          <div class="cs-face cs-left"></div>
+          <div class="cs-face cs-right"></div>
+          <img class="cs-item cs-item-back" src="img/room-invest-desk.svg" alt="">
+          <img class="cs-item cs-item-front" src="img/room-invest-front.svg" alt="">
+        </div>
+        <div class="cs-glow" aria-hidden="true"></div>
+        <div class="cs-popup">
+          <h3 id="cs-room-invest-title">Inside an investment plan</h3>
+          <p>We choose a mix of investments to suit your goals and how long you have. Together we go through:</p>
+          <ul>
+            <li>How much risk feels right to you?</li>
+            <li>How to spread your money across investments?</li>
+            <li>When to review, and when to leave things alone?</li>
+          </ul>
+          <p class="cs-note">Investing involves risk, including possible loss of principal.</p>
+          <button class="cs-leave" type="button">Back outside</button>
+        </div>
+      </dialog>
+    </section>
+    <!-- CUSTOM SECTION END -->
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <a id="disclaimer-link" class="disclaimer-link" href="https://www.investor.gov/">Disclaimer</a>
+  </footer>
+
+  <!-- DISCLAIMER POP-UP (Foundation Reveal)
+       js/app.js opens it when the footer link is clicked. "Continue" then opens that link. -->
+  <div class="reveal" id="disclaimer" data-reveal aria-labelledby="disclaimer-title">
+    <h2 id="disclaimer-title">Disclaimer</h2>
+    <p>The information on this website is for general education only. It is not investment, tax or legal advice. Investing involves risk, including possible loss of principal, and past performance does not guarantee future results.</p>
+    <p>If you continue, Investor.gov will open in a new tab. We do not control the content of other websites.</p>
+    <button class="button disclaimer-continue" id="disclaimer-continue" type="button">Continue</button>
+    <button class="close-button" data-close aria-label="Close disclaimer" type="button"><span aria-hidden="true">&times;</span></button>
+  </div>
+
+  <!-- SCRIPTS: order matters here too.
+       jQuery first because Foundation needs it, then the libraries, then our own files.
+       town.js comes before app.js so the slider has its final height when Foundation starts. -->
+  <script src="js/vendor/jquery.js"></script>
+  <script src="js/vendor/what-input.js"></script>
+  <script src="js/vendor/foundation.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+
+  <script src="js/town.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/park.js"></script>
+  <script src="js/custom-section.js"></script>
+</body>
+</html>
